@@ -60,6 +60,10 @@ void SSD1306::setScale(uint8_t scale) {
   ssd1306_set_scale(scale);
 }
 
+void SSD1306::flipDisplay(bool flipped) {
+  ssd1306_flip_display(flipped);
+}
+
 void SSD1306::setCaret(uint8_t col, uint8_t row) {
   ssd1306_set_caret(col, row);
 }

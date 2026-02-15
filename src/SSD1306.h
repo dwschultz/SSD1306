@@ -13,6 +13,7 @@ public:
   void setFont(const font_t *font);
   void setScale(uint8_t scale);
   void setCaret(uint8_t col, uint8_t row);
+  void flipDisplay(bool flipped);
   void print(char c);
   void print(const __FlashStringHelper *fstr);
   void print(const char *str);

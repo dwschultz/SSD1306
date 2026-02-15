@@ -322,6 +322,13 @@ void ssd1306_set_scale(uint8_t scale) {
   cur_scale = scale;
 }
 
+void ssd1306_flip_display(bool flipped) {
+  cmd_buf_index = 0;
+  set_segment_remap(flipped);
+  set_com_scan_direction(flipped);
+  ssd1306_i2c_write(0x00, cmd_buf, cmd_buf_index + 1);
+}
+
 void ssd1306_set_caret(uint8_t col, uint8_t row) {
   if (col > SSD1306_WIDTH - 1) {
     col = SSD1306_WIDTH - 1;
@@ -371,16 +378,24 @@ void ssd1306_print_char(char c) {
   ssd1306_set_caret(col, row);
 }
 
-void ssd1306_print(PGM_P p) {
+void ssd1306_print(const char *p) {
+  // serial_print("print const char *: ");
+  // serial_println(p);
+
   uint8_t chunkSize = 21;
   char tmp[chunkSize + 1];
   uint8_t len = 0;
   char c;
-  while ((c = (char)pgm_read_byte(p++))) {
+  //while ((c = (char)pgm_read_byte(p++))) {
+  while ((c = (char)(*p++))) {
+    // serial_print_int((int)c);
+    // serial_println("");
     tmp[len++] = c;
     if (len == chunkSize) {
       tmp[len] = '\0';
       char *str = tmp;
+      // serial_print("chunk: ");
+      // serial_println(str);
       while (*str) {
         ssd1306_print_char(*str++);
       }
@@ -390,10 +405,13 @@ void ssd1306_print(PGM_P p) {
   if (len > 0) {
     tmp[len] = '\0';
     char *str = tmp;
+    // serial_print("last: ");
+    // serial_println(str);
     while (*str) {
       ssd1306_print_char(*str++);
     }
   }
+  // serial_println("print DONE");
 }
 
 void ssd1306_update(void) {

@@ -66,6 +66,7 @@ extern "C" {
 
   void ssd1306_setup(ssd1306_height_t ssd1306_height);
   void ssd1306_init(void);
+  void ssd1306_flip_display(bool flipped);
   void ssd1306_set_font(const font_t *font);
   void ssd1306_set_scale(uint8_t scale);
   void ssd1306_clear(void);
